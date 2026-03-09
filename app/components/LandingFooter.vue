@@ -4,7 +4,7 @@
       <div class="grid border border-[#EAEAEA] bg-[#FBFBFB] lg:grid-cols-12">
         <div class="grid divide-y divide-[#EAEAEA] sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:col-span-8 lg:grid-cols-3">
           <article v-for="item in featureCards" :key="item.title" class="px-5 py-6">
-            <img :src="item.icon" :alt="item.title" class="mb-3 h-20 w-20 object-contain" width="80" height="80" />
+            <img :src="item.icon" :alt="item.title" loading="lazy" decoding="async" class="mb-3 h-20 w-20 object-contain" width="80" height="80" />
             <h3 class="mb-2 text-2xl font-bold text-[#3D3D3D]">{{ item.title }}</h3>
             <p class="max-w-[260px] text-lg leading-8 text-[#727272]">{{ item.description }}</p>
           </article>
@@ -72,7 +72,7 @@
               :aria-label="social.name"
               class="transition-colors hover:bg-[#46A3581A]"
             >
-              <img :src="social.icon" alt="" class="h-10 w-10" width="24" height="24" />
+              <img :src="social.icon" alt="" loading="lazy" decoding="async" class="h-10 w-10" width="24" height="24" />
             </a>
           </div>
 

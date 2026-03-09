@@ -130,7 +130,7 @@
                 <span v-if="item.isSale" class="absolute left-0 top-2 rounded bg-[#46A358] px-2 py-1 text-sm font-medium text-white">
                   13% OFF
                 </span>
-                <img :src="item.image" :alt="item.name" class="h-full w-full object-contain" width="250" height="250" />
+                <img :src="item.image" :alt="item.name" loading="lazy" decoding="async" class="h-full w-full object-contain" width="250" height="250" />
               </div>
               <h3 class="text-base text-[#3D3D3D] sm:text-[18px] lg:text-[22px]">{{ item.name }}</h3>
               <div class="mt-1 flex items-center gap-2">

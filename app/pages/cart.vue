@@ -188,6 +188,11 @@
 <script setup lang="ts">
 import { products } from '~/data/products'
 
+useSeoMeta({
+  title: 'Shopping Cart',
+  robots: 'noindex, nofollow'
+})
+
 const { items, setQuantity } = useCart()
 const couponCode = ref('')
 

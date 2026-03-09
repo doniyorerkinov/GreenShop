@@ -1,2 +1,11 @@
-User-Agent: *
-Disallow:
+User-agent: *
+Allow: /
+
+# Private transactional pages — exclude from index
+Disallow: /cart
+Disallow: /checkout
+
+# Block crawlers from internal Nuxt build assets
+Disallow: /_nuxt/
+
+Sitemap: https://www.greenshop.com/sitemap.xml

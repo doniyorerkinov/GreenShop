@@ -20,24 +20,28 @@
           <!-- First / Last name -->
           <div class="mb-4 grid grid-cols-2 gap-4">
             <div>
-              <label class="mb-1 block text-[13px] text-[#3D3D3D]">
-                First Name <span class="text-red-500">*</span>
+              <label for="co-first-name" class="mb-1 block text-[13px] text-[#3D3D3D]">
+                First Name <span class="text-red-500" aria-hidden="true">*</span>
               </label>
               <input
+                id="co-first-name"
                 v-model="form.firstName"
                 type="text"
                 required
+                aria-required="true"
                 class="h-10 w-full rounded border border-[#EAEAEA] px-3 text-[13px] outline-none focus:border-[#46A358]"
               />
             </div>
             <div>
-              <label class="mb-1 block text-[13px] text-[#3D3D3D]">
-                Last Name <span class="text-red-500">*</span>
+              <label for="co-last-name" class="mb-1 block text-[13px] text-[#3D3D3D]">
+                Last Name <span class="text-red-500" aria-hidden="true">*</span>
               </label>
               <input
+                id="co-last-name"
                 v-model="form.lastName"
                 type="text"
                 required
+                aria-required="true"
                 class="h-10 w-full rounded border border-[#EAEAEA] px-3 text-[13px] outline-none focus:border-[#46A358]"
               />
             </div>
@@ -46,13 +50,15 @@
           <!-- Country / Town -->
           <div class="mb-4 grid grid-cols-2 gap-4">
             <div>
-              <label class="mb-1 block text-[13px] text-[#3D3D3D]">
-                Country / Region <span class="text-red-500">*</span>
+              <label for="co-country" class="mb-1 block text-[13px] text-[#3D3D3D]">
+                Country / Region <span class="text-red-500" aria-hidden="true">*</span>
               </label>
               <div class="relative">
                 <select
+                  id="co-country"
                   v-model="form.country"
                   required
+                  aria-required="true"
                   class="h-10 w-full appearance-none rounded border border-[#EAEAEA] bg-white px-3 pr-8 text-[13px] text-[#A5A5A5] outline-none focus:border-[#46A358]"
                 >
                   <option value="" disabled>Select a country / region</option>
@@ -64,13 +70,15 @@
               </div>
             </div>
             <div>
-              <label class="mb-1 block text-[13px] text-[#3D3D3D]">
-                Town / City <span class="text-red-500">*</span>
+              <label for="co-city" class="mb-1 block text-[13px] text-[#3D3D3D]">
+                Town / City <span class="text-red-500" aria-hidden="true">*</span>
               </label>
               <input
+                id="co-city"
                 v-model="form.city"
                 type="text"
                 required
+                aria-required="true"
                 class="h-10 w-full rounded border border-[#EAEAEA] px-3 text-[13px] outline-none focus:border-[#46A358]"
               />
             </div>
@@ -78,20 +86,23 @@
 
           <!-- Street address (two fields) -->
           <div class="mb-4">
-            <label class="mb-1 block text-[13px] text-[#3D3D3D]">
-              Street Address <span class="text-red-500">*</span>
+            <label for="co-street" class="mb-1 block text-[13px] text-[#3D3D3D]">
+              Street Address <span class="text-red-500" aria-hidden="true">*</span>
             </label>
             <div class="grid grid-cols-2 gap-4">
               <input
+                id="co-street"
                 v-model="form.streetAddress"
                 type="text"
                 placeholder="House number and street name"
                 required
+                aria-required="true"
                 class="h-10 w-full rounded border border-[#EAEAEA] px-3 text-[13px] placeholder-[#C4C4C4] outline-none focus:border-[#46A358]"
               />
               <input
                 v-model="form.streetAddress2"
                 type="text"
+                aria-label="Apartment, suite, unit, etc. (optional)"
                 placeholder="Appartment, suite, unit, etc. (optional)"
                 class="h-10 w-full rounded border border-[#EAEAEA] px-3 text-[13px] placeholder-[#C4C4C4] outline-none focus:border-[#46A358]"
               />
@@ -101,13 +112,15 @@
           <!-- State / Zip -->
           <div class="mb-4 grid grid-cols-2 gap-4">
             <div>
-              <label class="mb-1 block text-[13px] text-[#3D3D3D]">
-                State <span class="text-red-500">*</span>
+              <label for="co-state" class="mb-1 block text-[13px] text-[#3D3D3D]">
+                State <span class="text-red-500" aria-hidden="true">*</span>
               </label>
               <div class="relative">
                 <select
+                  id="co-state"
                   v-model="form.state"
                   required
+                  aria-required="true"
                   class="h-10 w-full appearance-none rounded border border-[#EAEAEA] bg-white px-3 pr-8 text-[13px] text-[#A5A5A5] outline-none focus:border-[#46A358]"
                 >
                   <option value="" disabled>Select a state</option>
@@ -119,13 +132,15 @@
               </div>
             </div>
             <div>
-              <label class="mb-1 block text-[13px] text-[#3D3D3D]">
-                Zip <span class="text-red-500">*</span>
+              <label for="co-zip" class="mb-1 block text-[13px] text-[#3D3D3D]">
+                Zip <span class="text-red-500" aria-hidden="true">*</span>
               </label>
               <input
+                id="co-zip"
                 v-model="form.zip"
                 type="text"
                 required
+                aria-required="true"
                 class="h-10 w-full rounded border border-[#EAEAEA] px-3 text-[13px] outline-none focus:border-[#46A358]"
               />
             </div>
@@ -134,24 +149,27 @@
           <!-- Email / Phone -->
           <div class="mb-4 grid grid-cols-2 gap-4">
             <div>
-              <label class="mb-1 block text-[13px] text-[#3D3D3D]">
-                Email address <span class="text-red-500">*</span>
+              <label for="co-email" class="mb-1 block text-[13px] text-[#3D3D3D]">
+                Email address <span class="text-red-500" aria-hidden="true">*</span>
               </label>
               <input
+                id="co-email"
                 v-model="form.email"
                 type="email"
                 required
+                aria-required="true"
                 class="h-10 w-full rounded border border-[#EAEAEA] px-3 text-[13px] outline-none focus:border-[#46A358]"
               />
             </div>
             <div>
-              <label class="mb-1 block text-[13px] text-[#3D3D3D]">
-                Phone Number <span class="text-red-500">*</span>
+              <label for="co-phone" class="mb-1 block text-[13px] text-[#3D3D3D]">
+                Phone Number <span class="text-red-500" aria-hidden="true">*</span>
               </label>
               <div class="flex h-10 overflow-hidden rounded border border-[#EAEAEA] focus-within:border-[#46A358]">
                 <div class="relative flex shrink-0 items-center border-r border-[#EAEAEA] bg-white">
                   <select
                     v-model="form.phoneCode"
+                    aria-label="Phone dial code"
                     class="h-full appearance-none bg-transparent py-0 pl-2 pr-5 text-[13px] outline-none"
                   >
                     <option v-for="d in dialCodes" :key="d.code" :value="d.code">{{ d.code }}</option>
@@ -161,9 +179,11 @@
                   </svg>
                 </div>
                 <input
+                  id="co-phone"
                   v-model="form.phone"
                   type="tel"
                   required
+                  aria-required="true"
                   class="h-full flex-1 px-3 text-[13px] outline-none"
                 />
               </div>
@@ -379,6 +399,11 @@
 
 <script setup lang="ts">
 import { products } from '~/data/products'
+
+useSeoMeta({
+  title: 'Checkout',
+  robots: 'noindex, nofollow'
+})
 
 const { items, clearCart } = useCart()
 const { open: openOrderModal } = useOrderModal()

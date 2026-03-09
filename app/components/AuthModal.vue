@@ -6,7 +6,12 @@
         class="fixed inset-0 z-[200] flex items-center justify-center bg-black/40 px-4"
         @click.self="close"
       >
-        <div class="relative w-full max-w-[480px] rounded-xl bg-white px-10 py-10 shadow-2xl">
+        <div
+          role="dialog"
+          aria-modal="true"
+          :aria-label="activeTab === 'login' ? 'Login' : 'Register'"
+          class="relative w-full max-w-[480px] rounded-xl bg-white px-10 py-10 shadow-2xl"
+        >
           <!-- Close button -->
           <button
             type="button"
@@ -43,7 +48,9 @@
             <p class="mb-5 text-[13px] text-[#3D3D3D]">Enter your username and password to login.</p>
 
             <form @submit.prevent="handleLogin">
+              <label for="login-email" class="mb-1 block text-[12px] text-[#727272]">Email address</label>
               <input
+                id="login-email"
                 v-model="loginForm.email"
                 type="email"
                 placeholder="almamun_uxui@outlook.com"
@@ -52,8 +59,10 @@
                 class="mb-3 h-11 w-full rounded border border-[#EAEAEA] px-4 text-[13px] placeholder-[#C4C4C4] outline-none transition-colors focus:border-[#46A358]"
               />
 
+              <label for="login-password" class="mb-1 block text-[12px] text-[#727272]">Password</label>
               <div class="relative mb-1">
                 <input
+                  id="login-password"
                   v-model="loginForm.password"
                   :type="showLoginPassword ? 'text' : 'password'"
                   placeholder="············"
@@ -63,6 +72,7 @@
                 />
                 <button
                   type="button"
+                  :aria-label="showLoginPassword ? 'Hide password' : 'Show password'"
                   class="absolute right-3 top-1/2 -translate-y-1/2 text-[#A5A5A5] hover:text-[#46A358]"
                   @click="showLoginPassword = !showLoginPassword"
                 >
@@ -121,7 +131,9 @@
             <p class="mb-5 text-[13px] text-[#3D3D3D]">Enter your email and password to register.</p>
 
             <form @submit.prevent="handleRegister">
+              <label for="reg-username" class="mb-1 block text-[12px] text-[#727272]">Username</label>
               <input
+                id="reg-username"
                 v-model="registerForm.username"
                 type="text"
                 placeholder="Username"
@@ -130,7 +142,9 @@
                 class="mb-3 h-11 w-full rounded border border-[#EAEAEA] px-4 text-[13px] placeholder-[#C4C4C4] outline-none transition-colors focus:border-[#46A358]"
               />
 
+              <label for="reg-email" class="mb-1 block text-[12px] text-[#727272]">Email address</label>
               <input
+                id="reg-email"
                 v-model="registerForm.email"
                 type="email"
                 placeholder="Enter your email address"
@@ -139,8 +153,10 @@
                 class="mb-3 h-11 w-full rounded border border-[#EAEAEA] px-4 text-[13px] placeholder-[#C4C4C4] outline-none transition-colors focus:border-[#46A358]"
               />
 
+              <label for="reg-password" class="mb-1 block text-[12px] text-[#727272]">Password</label>
               <div class="relative mb-3">
                 <input
+                  id="reg-password"
                   v-model="registerForm.password"
                   :type="showRegisterPassword ? 'text' : 'password'"
                   placeholder="Password"
@@ -150,6 +166,7 @@
                 />
                 <button
                   type="button"
+                  :aria-label="showRegisterPassword ? 'Hide password' : 'Show password'"
                   class="absolute right-3 top-1/2 -translate-y-1/2 text-[#A5A5A5] hover:text-[#46A358]"
                   @click="showRegisterPassword = !showRegisterPassword"
                 >
@@ -163,7 +180,9 @@
                 </button>
               </div>
 
+              <label for="reg-confirm" class="mb-1 block text-[12px] text-[#727272]">Confirm Password</label>
               <input
+                id="reg-confirm"
                 v-model="registerForm.confirmPassword"
                 type="password"
                 placeholder="Confirm Password"

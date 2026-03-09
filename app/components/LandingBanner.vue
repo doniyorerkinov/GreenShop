@@ -1,19 +1,20 @@
 <template>
   <section class="px-4 pt-3">
     <div class="mx-auto w-full max-w-[1200px]">
-      <Swiper
-        :modules="[Pagination, Autoplay]"
-        :slides-per-view="1"
-        :pagination="{ clickable: true }"
-        :autoplay="{ delay: 3500, disableOnInteraction: false }"
-        :loop="true"
-        class="landing-swiper"
-      >
-        <SwiperSlide v-for="slide in slides" :key="slide.id">
+      <ClientOnly>
+        <Swiper
+          :modules="[Pagination, Autoplay]"
+          :slides-per-view="1"
+          :pagination="{ clickable: true }"
+          :autoplay="{ delay: 3500, disableOnInteraction: false }"
+          :loop="true"
+          class="landing-swiper"
+        >
+          <SwiperSlide v-for="slide in slides" :key="slide.id">
           <div class="grid min-h-[300px] grid-cols-1 items-center bg-[#F5F5F5] px-5 py-6 sm:min-h-[380px] sm:px-8 lg:min-h-[430px] lg:grid-cols-2 lg:px-10">
             <!-- Text -->
             <div class="order-2 lg:order-1">
-              <p class="mb-2 text-[10px] font-medium uppercase tracking-[2px] text-[#3D3D3D] sm:text-xs">
+              <p class="mb-2 text-xs font-medium uppercase tracking-[2px] text-[#3D3D3D]">
                 Welcome to GreenShop
               </p>
               <h1 class="mb-3 text-2xl font-extrabold uppercase leading-[1.1] text-[#3D3D3D] sm:text-4xl lg:text-5xl">
@@ -51,8 +52,51 @@
               />
             </div>
           </div>
-        </SwiperSlide>
-      </Swiper>
+          </SwiperSlide>
+        </Swiper>
+        <!-- SSR fallback: renders the first slide as static HTML so the
+             LCP image is discoverable by the browser preload scanner. -->
+        <template #fallback>
+          <div class="grid min-h-[300px] grid-cols-1 items-center bg-[#F5F5F5] px-5 py-6 sm:min-h-[380px] sm:px-8 lg:min-h-[430px] lg:grid-cols-2 lg:px-10">
+            <div class="order-2 lg:order-1">
+              <p class="mb-2 text-xs font-medium uppercase tracking-[2px] text-[#3D3D3D]" aria-hidden="true">
+                Welcome to GreenShop
+              </p>
+              <h1 class="mb-3 text-2xl font-extrabold uppercase leading-[1.1] text-[#3D3D3D] sm:text-4xl lg:text-5xl">
+                Let's Make a<br />Better
+                <span class="text-[#46A358]">Planet</span>
+              </h1>
+              <p class="mb-5 max-w-[480px] text-xs leading-5 text-[#727272] sm:text-sm sm:leading-6">
+                We are an online plant shop offering a wide range of cheap and trendy plants.
+              </p>
+              <a
+                href="/shop"
+                class="inline-flex items-center rounded-md bg-[#46A358] px-5 py-2.5 text-xs font-bold uppercase text-white sm:px-7 sm:py-3 sm:text-sm"
+              >
+                Shop now
+              </a>
+            </div>
+            <div class="relative order-1 flex items-end justify-center lg:order-2">
+              <!-- fetchpriority=high tells the browser this is the LCP element -->
+              <img
+                src="/images/watering_garden.svg"
+                alt="Large potted plant"
+                fetchpriority="high"
+                width="430"
+                height="360"
+                class="h-auto max-h-[180px] w-full max-w-[280px] object-contain sm:max-h-[280px] sm:max-w-[380px] lg:max-h-[360px] lg:max-w-[480px]"
+              />
+              <img
+                src="/images/photo.svg"
+                alt="Small potted plant"
+                width="110"
+                height="110"
+                class="absolute bottom-2 left-4 h-auto w-[60px] object-contain sm:w-[90px] lg:left-3 lg:w-[110px]"
+              />
+            </div>
+          </div>
+        </template>
+      </ClientOnly>
     </div>
   </section>
 </template>
@@ -60,8 +104,13 @@
 <script setup lang="ts">
 import { Autoplay, Pagination } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/vue'
-import 'swiper/css'
-import 'swiper/css/pagination'
+
+// Defer Swiper CSS so it doesn't block the critical render path.
+// Since Swiper is inside <ClientOnly> it only renders after hydration anyway.
+onMounted(async () => {
+  await import('swiper/css')
+  await import('swiper/css/pagination')
+})
 
 const slides = [
   {

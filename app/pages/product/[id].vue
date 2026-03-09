@@ -158,10 +158,65 @@
 <script setup lang="ts">
 import { products } from '~/data/products'
 
+const SITE_URL = 'https://www.greenshop.com'
+
 const route = useRoute()
 const { addItem } = useCart()
 
 const product = computed(() => products.find(item => item.id === Number(route.params.id)))
+
+// ── Per-product SEO meta ─────────────────────────────────────────
+useSeoMeta({
+  title: computed(() => product.value?.name ?? 'Product'),
+  description: computed(() =>
+    product.value
+      ? `Buy ${product.value.name} at GreenShop. ${product.value.shortDescription} Category: ${product.value.category}.`
+      : 'GreenShop houseplants and accessories.'
+  ),
+  ogTitle: computed(() => product.value ? `${product.value.name} | GreenShop` : 'GreenShop'),
+  ogDescription: computed(() => product.value?.shortDescription ?? ''),
+  ogImage: computed(() => product.value ? `${SITE_URL}${product.value.image}` : `${SITE_URL}/images/watering_garden.svg`),
+  ogType: 'product',
+  robots: 'index, follow'
+})
+
+// ── JSON-LD Product schema ───────────────────────────────────────
+useHead(
+  computed(() => ({
+    script: product.value
+      ? [
+          {
+            type: 'application/ld+json',
+            innerHTML: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Product',
+              name: product.value.name,
+              image: product.value.gallery.map(img => `${SITE_URL}${img}`),
+              description: product.value.shortDescription,
+              sku: product.value.sku,
+              category: product.value.category,
+              url: `${SITE_URL}/product/${product.value.id}`,
+              offers: {
+                '@type': 'Offer',
+                price: product.value.price,
+                priceCurrency: 'USD',
+                availability: 'https://schema.org/InStock',
+                url: `${SITE_URL}/product/${product.value.id}`,
+                seller: { '@type': 'Organization', name: 'GreenShop' }
+              },
+              ...(product.value.oldPrice && {
+                aggregateRating: {
+                  '@type': 'AggregateRating',
+                  ratingValue: product.value.rating,
+                  reviewCount: product.value.reviewCount
+                }
+              })
+            })
+          }
+        ]
+      : []
+  }))
+)
 const quantity = ref(1)
 const selectedImageIndex = ref(0)
 const isLightboxOpen = ref(false)
